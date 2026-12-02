@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Riwayat - KAI YPH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="min-h-screen text-slate-800 bg-slate-50/50">
+
+  <!-- Navbar -->
+  <nav class="bg-white border-b border-slate-200 px-6 md:px-12 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="font-extrabold text-2xl tracking-tighter italic text-[#1e3a8a]">KA<span class="text-[#f97316]">I</span></div>
+      <div class="h-6 w-[1px] bg-slate-200"></div>
+      <div class="font-extrabold text-xl tracking-tight italic text-[#1e293b]">YPH</div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="text-right hidden sm:block">
+        <p id="userName" class="text-sm font-bold text-slate-800 leading-tight">Administrator</p>
+        <p id="userRole" class="text-xs text-slate-400">Admin</p>
+      </div>
+      <a href="../index.html" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Menu
+      </a>
+      <button onclick="handleLogout()" class="flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-red-500 bg-white border border-red-200 hover:bg-red-50 rounded-lg transition">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="max-w-6xl mx-auto px-6 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Database Riwayat</h1>
+        <p class="text-slate-500 text-sm mt-1">Daftar arsip file CSV yang pernah diunggah ke sistem.</p>
+      </div>
+
+      <!-- Tombol Hapus Semua (Hanya muncul untuk Admin) -->
+      <button id="btnClearAll" onclick="hapusSemuaRiwayat()" class="hidden flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 rounded-xl transition">
+        <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua Riwayat
+      </button>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <th class="py-4 px-6">Nama File</th>
+              <th class="py-4 px-6">Kategori</th>
+              <th class="py-4 px-6">Jumlah Baris</th>
+              <th class="py-4 px-6">Waktu Upload</th>
+              <!-- Kolom khusus Admin -->
+              <th id="thUploadedBy" class="hidden py-4 px-6">Diupload Oleh</th>
+              <th id="thAksi" class="hidden py-4 px-6 text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem('kai_user'));
+    const isAdmin = currentUser && currentUser.role === 'Admin';
+
+    // Tampilkan elemen khusus Admin jika role === Admin
+    if (isAdmin) {
+      document.getElementById('btnClearAll').classList.remove('hidden');
+      document.getElementById('thUploadedBy').classList.remove('hidden');
+      document.getElementById('thAksi').classList.remove('hidden');
+    }
+
+    function getHistory() {
+      return JSON.parse(localStorage.getItem('kai_history')) || [];
+    }
+
+    function renderHistory() {
+      const history = getHistory();
+      const tbody = document.getElementById('historyTableBody');
+      const colSpan = isAdmin ? 6 : 4;
+
+      if (history.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${colSpan}" class="py-12 text-center text-slate-400 text-sm">
+              Belum ada riwayat unggahan file CSV.
+            </td>
+          </tr>`;
+        lucide.createIcons();
+        return;
+      }
+
+      tbody.innerHTML = history.map(item => {
+        // Kolom tambahan khusus Admin
+        const adminColumns = isAdmin ? `
+          <td class="py-4 px-6">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-md">
+              <i data-lucide="user" class="w-3 h-3 text-slate-500"></i> ${item.uploadedBy || 'Administrator'}
+            </span>
+          </td>
+          <td class="py-4 px-6 text-right">
+            <button onclick="hapusRiwayat(${item.id})" class="text-red-500 hover:text-red-700 font-semibold text-xs px-2.5 py-1.5 rounded-lg hover:bg-red-50 transition">
+              Hapus
+            </button>
+          </td>
+        ` : '';
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-4 px-6 font-bold text-slate-800">${item.fileName}</td>
+            <td class="py-4 px-6">
+              <span class="px-2.5 py-1 text-xs font-semibold rounded-md bg-blue-50 text-blue-700 border border-blue-200">
+                ${item.category}
+              </span>
+            </td>
+            <td class="py-4 px-6 text-slate-600">${item.rowCount} baris</td>
+            <td class="py-4 px-6 text-slate-500 text-xs">${item.date}</td>
+            ${adminColumns}
+          </tr>`;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function hapusRiwayat(id) {
+      if (!isAdmin) return;
+      if (!confirm('Yakin ingin menghapus riwayat file ini?')) return;
+
+      const updated = getHistory().filter(item => item.id !== id);
+      localStorage.setItem('kai_history', JSON.stringify(updated));
+      renderHistory();
+    }
+
+    function hapusSemuaRiwayat() {
+      if (!isAdmin) return;
+      if (!confirm('Yakin ingin menghapus SEMUA riwayat unggahan? Tindakan ini tidak bisa dibatalkan.')) return;
+
+      localStorage.removeItem('kai_history');
+      renderHistory();
+    }
+
+    renderHistory();
+  </script>
+</body>
+</html>
