@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workspace Dashboard - KAI YPH</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col items-center py-10 px-6">
+
+  <div class="w-full max-w-5xl">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-12">
+      <div class="flex items-center gap-5">
+        <div class="font-extrabold text-3xl tracking-tighter italic text-[#1e3a8a]">
+          KA<span class="text-[#f97316]">I</span>
+        </div>
+        <div class="font-extrabold text-2xl tracking-tight italic text-[#1e293b]">YPH</div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="text-right">
+          <p class="text-sm font-bold text-slate-800">Hi, <span id="userName">Administrator</span></p>
+          <p class="text-xs font-medium text-blue-600 flex items-center justify-end gap-1 mt-0.5">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            Role: <span id="userRole">Admin</span>
+          </p>
+        </div>
+        <button onclick="handleLogout()" class="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-red-500 bg-white border border-red-200 rounded-xl hover:bg-red-50 transition shadow-sm">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <!-- Judul -->
+    <section class="mb-8">
+      <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Workspace Dashboard</h1>
+      <p class="text-slate-500 text-sm mt-1.5">Pilih modul analisis data. Semua riwayat tersinkronisasi di server pusat (MySQL).</p>
+    </section>
+
+    <!-- Grid 6 Menu -->
+    <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 1. Manajemen Akun -->
+      <a href="pages/manajemen-akun.html" class="group bg-[#1241c5] hover:bg-[#0f36a6] text-white p-7 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center mb-6">
+          <i data-lucide="users" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Manajemen Akun</h2>
+          <p class="text-blue-100 text-xs mt-1.5 leading-relaxed">Tambah/hapus akses pengguna.</p>
+        </div>
+      </a>
+
+      <!-- 2. Database Riwayat -->
+      <a href="pages/database-riwayat.html" class="relative group bg-[#111927] hover:bg-[#1a2538] text-white p-7 rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <span id="historyBadge" class="absolute top-5 right-5 bg-red-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full shadow">11</span>
+        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+          <i data-lucide="history" class="w-5 h-5 text-slate-200"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold tracking-tight">Database Riwayat</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Akses <span id="historyCountText">11</span> data tersimpan.</p>
+        </div>
+      </a>
+
+      <!-- 3. Per Jam (Hourly) -->
+      <a href="pages/hourly.html" class="group bg-white hover:border-orange-200 border border-slate-100 p-7 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <div class="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center mb-6">
+          <i data-lucide="clock" class="w-5 h-5 text-orange-500"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight">Per Jam (Hourly)</h2>
+          <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Resume konsumsi BBM dan kemiringan (Pitch/Roll).</p>
+        </div>
+      </a>
+
+      <!-- 4. Harian (Daily) -->
+      <a href="pages/daily.html" class="group bg-white hover:border-blue-200 border border-slate-100 p-7 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <div class="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center mb-6">
+          <i data-lucide="layout-grid" class="w-5 h-5 text-blue-600"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight">Harian (Daily)</h2>
+          <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Upload Raw Data CSV untuk grafik kecepatan dan peta.</p>
+        </div>
+      </a>
+
+      <!-- 5. Mingguan (Weekly) -->
+      <a href="pages/weekly.html" class="group bg-white hover:border-emerald-200 border border-slate-100 p-7 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center mb-6">
+          <i data-lucide="map" class="w-5 h-5 text-emerald-500"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight">Mingguan (Weekly)</h2>
+          <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Agregasi 7 CSV untuk kalkulasi efisiensi harian.</p>
+        </div>
+      </a>
+
+      <!-- 6. Bulanan (Monthly) -->
+      <a href="pages/monthly.html" class="group bg-white hover:border-purple-200 border border-slate-100 p-7 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between min-h-[185px]">
+        <div class="w-11 h-11 rounded-xl bg-purple-50 flex items-center justify-center mb-6">
+          <i data-lucide="map-pin" class="w-5 h-5 text-purple-500"></i>
+        </div>
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 tracking-tight">Bulanan (Monthly)</h2>
+          <p class="text-slate-500 text-xs mt-1.5 leading-relaxed">Pemetaan rute sebulan (31 CSV) untuk mencari tren.</p>
+        </div>
+      </a>
+    </main>
+  </div>
+
+  <script src="assets/js/auth.js"></script>
+  <script>
+    lucide.createIcons();
+    const savedHistory = JSON.parse(localStorage.getItem('kai_history'));
+    if (savedHistory && savedHistory.length > 0) {
+      document.getElementById('historyBadge').textContent = savedHistory.length;
+      document.getElementById('historyCountText').textContent = savedHistory.length;
+    }
+  </script>
+</body>
+</html>
