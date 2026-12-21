@@ -2,3 +2,103 @@ body {
   font-family: 'Plus Jakarta Sans', sans-serif;
   background-color: #f8fafc;
 }
+
+/* Modal Konfirmasi Logout */
+.logout-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.logout-modal-overlay.show {
+    display: flex;
+}
+
+.logout-modal-box {
+    background: #ffffff;
+    width: 90%;
+    max-width: 380px;
+    padding: 32px 24px 24px;
+    border-radius: 16px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    font-family: inherit;
+}
+
+.logout-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.logout-modal-close:hover {
+    color: #334155;
+}
+
+.logout-modal-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.logout-modal-box h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.logout-modal-box p {
+    margin: 0 0 24px;
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.logout-modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.logout-modal-actions button:hover {
+    opacity: 0.9;
+}
+
+.btn-batal {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-keluar {
+    background: #dc2626;
+    color: #ffffff;
+}

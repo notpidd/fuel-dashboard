@@ -41,7 +41,7 @@
         <div class="font-extrabold text-4xl tracking-tighter italic text-[#1e3a8a] select-none">
           KA<span class="text-[#f97316]">I</span>
         </div>
-        <div class="font-extrabold text-3xl tracking-tight italic text-[#1e293b] select-none">
+        <div class="font-extrabold text-4xl tracking-tighter italic text-[#1e293b] select-none">
           YPH
         </div>
       </div>
@@ -127,7 +127,7 @@
           name: 'Administrator',
           role: 'Admin'
         }));
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard.html';
         return;
       }
 
@@ -145,7 +145,7 @@
           name: foundUser.name || foundUser.nama || foundUser.username,
           role: foundUser.role || 'User'
         }));
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard.html';
       } else {
         errorAlert.classList.remove('hidden');
       }

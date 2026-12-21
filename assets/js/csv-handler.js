@@ -15,7 +15,7 @@ function initCSVUpload(modulName) {
     const firstFile = files[0];
     const reader = new FileReader();
 
-    reader.onload = function (e) {
+    reader.onload = async function (e) {
       const allRows = e.target.result.trim().split('\n');
       const previewRows = allRows.slice(0, 20);
 
@@ -35,7 +35,29 @@ function initCSVUpload(modulName) {
       }).join('');
 
       // Simpan semua file yang di-upload ke riwayat
-      files.forEach(file => saveToHistory(file.name, modulName));
+      // Simpan ke Supabase
+      await simpanRiwayatCSV(firstFile.name, previewRows);
+
+function saveToHistory(fileName, modulName, jumlahBaris) {
+  const history = JSON.parse(localStorage.getItem('kai_history')) || [];
+  const now = new Date().toLocaleString('id-ID', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit'
+  });
+
+  const currentUser = JSON.parse(localStorage.getItem('kai_user')) || { name: 'Unknown' };
+
+  history.unshift({
+    id: Date.now(),
+    fileName: fileName,
+    category: modulName,
+    rowCount: jumlahBaris,
+    date: now,
+    user: currentUser.name
+  });
+
+  localStorage.setItem('kai_history', JSON.stringify(history));
+}
     };
 
     reader.readAsText(firstFile);

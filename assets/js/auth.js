@@ -1,11 +1,11 @@
 function isInsidePages() {
-  return window.location.pathname.includes('/pages/');
+  return window.location.pathname.includes('dashboard.html');
 }
 
 function handleLogout() {
   if (confirm('Yakin ingin keluar dari sistem?')) {
     localStorage.removeItem('kai_user');
-    window.location.href = isInsidePages() ? '../login.html' : 'login.html';
+    window.location.href = isInsidePages() ? 'login.html' : 'login.html';
   }
 }
 
