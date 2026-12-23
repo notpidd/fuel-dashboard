@@ -4,13 +4,18 @@ const SUPABASE_KEY = 'sb_publishable_TnH9-25tO9rynBl9aP7t1w__luJsqVA';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // Fungsi SIMPAN ke tabel riwayat_csv
+// Fungsi SIMPAN ke tabel riwayat_csv
 async function simpanRiwayatCSV(namaFile, dataHasilParse) {
+  const user = JSON.parse(localStorage.getItem('kai_user')) || {};
+  const namaPengupload = user.nama || user.name || user.username || user.email || '-';
+
   const { data, error } = await db
     .from('riwayat_csv')
     .insert([
       {
         nama_file: namaFile,
-        isi_data: dataHasilParse
+        isi_data: dataHasilParse,
+        diupload_oleh: namaPengupload
       }
     ]);
 
